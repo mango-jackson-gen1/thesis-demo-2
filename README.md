@@ -1,3 +1,15 @@
+# Mood-Adaptive Task Manager
+
+A dynamic UI prototype of a responsive to-do list that adapts and sorts tasks according to the user's mood. The interface features a mood slider that updates the task organization and visual theme in real-time.
+
+![Mood UI 1](assets/mood_ui_1.png)
+![Mood UI 2](assets/mood_ui_2.png)
+![Mood UI 3](assets/mood_ui_3.png)
+![Mood UI 4](assets/mood_ui_4.png)
+![Mood UI 5](assets/mood_ui_5.png)
+
+---
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
