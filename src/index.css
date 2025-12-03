@@ -1,0 +1,151 @@
+:root {
+  --bg: #f5f5f5;
+  --accent: #9e9e9e;
+  --text: #333;
+  --card-bg: #fff;
+  --transition-speed: 0.5s;
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--text);
+  background-color: var(--bg);
+  transition: background-color var(--transition-speed) ease;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+.card {
+  padding: 2em;
+}
+
+/* Slider Styling */
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  max-width: 400px;
+  height: 15px;
+  border-radius: 12px; /* thumbRadiusPx from spec */
+  background: #d3d3d3; /* trackColor from spec */
+  outline: none;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+  margin: 2rem 0;
+}
+
+input[type="range"]:hover {
+  opacity: 1;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px; /* thumbRadiusPx * 2 */
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  transition: background-color var(--transition-speed) ease;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  transition: background-color var(--transition-speed) ease;
+}
+
+/* Task Board */
+.task-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 24px; /* gutterPx */
+  margin-top: 2rem;
+}
+
+.task-card {
+  background: #ffffff; /* card.backgroundColor */
+  padding: 20px; /* card.paddingPx */
+  border-radius: 12px; /* card.borderRadiusPx */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); /* soft shadow */
+  text-align: left;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+}
+
+.task-card h3 {
+  font-size: 18px; /* titleFontSizePx */
+  margin: 0 0 0.5rem 0;
+}
+
+.task-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.task-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px; /* metaFontSizePx */
+  color: #666;
+  margin-top: 0.5rem;
+}
+
+.reflection-area {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 12px;
+  backdrop-filter: blur(5px);
+}
+
+.suggestions {
+  list-style-type: none;
+  padding: 0;
+}
+
+.suggestions li {
+  margin: 0.5rem 0;
+  font-style: italic;
+}
+
+/* Scattered Board */
+.scattered-board {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  margin-top: 2rem;
+  overflow: hidden;
+}
+
+.scattered-card {
+  position: absolute;
+  width: 200px;
+  transition: all 0.5s ease-out;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.scattered-card:hover {
+  z-index: 10;
+  transform: scale(1.1) rotate(0deg) !important;
+}
